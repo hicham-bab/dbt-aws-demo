@@ -1,0 +1,12 @@
+marketing_aws:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: <your-cluster>.redshift.amazonaws.com
+      user: dbt_user
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      port: 5439
+      dbname: dev
+      schema: marketing_dev
+      threads: 4
